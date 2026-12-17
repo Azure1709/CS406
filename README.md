@@ -84,7 +84,7 @@ Nhánh [main của BinhAnndapoet/CS406](https://github.com/BinhAnndapoet/CS406/t
 4. Mở URL `*.streamlit.app` do hệ thống cấp. Giữ thiết bị `cpu`, tải một ảnh mẫu đã khử định danh và kiểm tra cả hai cột. Ứng dụng chỉ nạp trọng số khi có ảnh, nên việc trang chủ mở thành công chưa đủ để xác nhận deploy thành công.
 5. Kiểm tra quyền xem ứng dụng trước khi chia sẻ URL. Khi cập nhật, push lên đúng nhánh đã cấu hình và xem nhật ký trong **Manage app** nếu có lỗi. Nếu app chạy từ bản fork, thay đổi trên repo gốc không tự cập nhật bản fork.
 
-Trên CPython 3.14 Linux x86-64, [requirements.txt](./requirements.txt) dùng NumPy 2.3.5 có sẵn bản đã biên dịch và cặp PyTorch 2.10.0 / torchvision 0.25.0 dành cho CPU. Đây là cấu hình demo, không phải cấu hình huấn luyện CUDA. Nếu dùng GPU trên Linux, chọn môi trường Python 3.11–3.13 với PyTorch tương ứng.
+Trên CPython 3.14 Linux x86-64, [requirements.txt](./requirements.txt) dùng NumPy 2.3.5, PyTorch 2.10.0 / torchvision 0.25.0 cho CPU và [Ultralytics bản headless](https://docs.ultralytics.com/quickstart/) 8.4.19 với OpenCV không cần giao diện đồ họa. Không cài thêm `opencv-python` vào môi trường này vì hai bản cùng cung cấp module `cv2`. Để huấn luyện và đánh giá bằng [experiment.py](./experiment.py), dùng Python 3.11–3.13 với Ultralytics 8.3.161 và PyTorch tương ứng.
 
 Tài liệu Streamlit: [Cấu trúc repository](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization) · [Khai báo thư viện](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies) · [Các bước triển khai](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
 
