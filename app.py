@@ -5,7 +5,7 @@ from rsna.common import read_json,checkpoint_path,digest
 from infer import predict_image
 
 st.set_page_config(page_title='CS406 - Lung Opacity',layout='wide')
-st.title('Phat hien vung mo phoi - YOLO11')
+st.title('Phát hiện vùng mờ phổi trên ảnh X-quang với YOLO')
 st.warning('Demo hoc tap, khong dung de chan doan. Khong tai len anh co thong tin dinh danh.')
 root=Path(st.sidebar.text_input('Runs directory','runs/m06')); paths=sorted(p.parent for p in root.glob('M*/run.json') if (p.parent/'val/metrics.json').is_file())
 if not paths: st.info('Can huan luyen model truoc.');st.stop()

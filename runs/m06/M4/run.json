@@ -1,0 +1,21 @@
+{
+  "method": "M4",
+  "preprocess": [
+    {
+      "name": "wavelet",
+      "family": "haar",
+      "level": 1,
+      "gain": 1.2
+    }
+  ],
+  "train": {
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 100
+  },
+  "checkpoint": "../shared/best.pt",
+  "checkpoint_sha256": "f3374b31ed58cea9d6aec053d8fdb3b2c0ce1775c3a2046ee5e2004f54a27fc2"
+}
