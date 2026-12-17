@@ -8,8 +8,21 @@ from rsna.common import read_json,checkpoint_path,digest
 def predict_image(model,gray,info,conf,device):
     cfg=info['train']; img=transform(gray,info['preprocess']); r=model.predict(cv2.cvtColor(img,cv2.COLOR_GRAY2BGR),imgsz=cfg['imgsz'],conf=conf,iou=cfg['iou'],max_det=cfg['max_det'],device=device,rect=False,half=False,verbose=False)[0]
     out=cv2.cvtColor(gray,cv2.COLOR_GRAY2BGR)
-    for b,s in zip(r.boxes.xyxy.cpu().numpy(),r.boxes.conf.cpu().numpy()):
-        x,y,X,Y=map(int,b);cv2.rectangle(out,(x,y),(X,Y),(0,90,255),2);cv2.putText(out,f'Opacity {s:.2f}',(x,max(15,y-3)),cv2.FONT_HERSHEY_SIMPLEX,.5,(0,90,255),1,cv2.LINE_AA)
+    # Keep confidence labels legible when the viewer scales two films side by side.
+    scale = max(0.45, max(gray.shape) / 930)
+    stroke = max(1, round(3 * scale))
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    orange = (43, 143, 255)
+    for box, score in zip(r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy()):
+        x, y, right, bottom = map(int, box)
+        cv2.rectangle(out, (x, y), (right, bottom), orange, stroke, cv2.LINE_AA)
+        label = f'{score:.0%}'
+        (w, h), baseline = cv2.getTextSize(label, font, scale, stroke)
+        pad = 2 * stroke
+        left = max(0, min(x, out.shape[1] - w - 2 * pad))
+        top = max(0, y - h - baseline - 2 * pad)
+        cv2.rectangle(out, (left, top), (left + w + 2 * pad, top + h + baseline + 2 * pad), orange, -1)
+        cv2.putText(out, label, (left + pad, top + h + pad), font, scale, (30, 23, 12), stroke, cv2.LINE_AA)
     return img,out,len(r.boxes)
 
 def main():

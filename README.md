@@ -1,4 +1,8 @@
-# Phát hiện vùng mờ phổi trên ảnh X-quang với YOLO
+# Lunglens
+
+**Phát hiện vùng mờ phổi trên ảnh X-quang với YOLO**
+
+**[Mở ứng dụng Lunglens](https://lunglens-cs406.streamlit.app/)** · [Mã nguồn bản triển khai](https://github.com/Azure1709/CS406)
 
 **Môn học:** Xử lý ảnh · **Mã lớp:** CS406.R11
 
@@ -18,7 +22,7 @@
 
 ## 1. Chạy trên máy
 
-Nếu chưa có mã nguồn, chạy `git clone https://github.com/BinhAnndapoet/CS406.git` rồi `cd CS406` trong PowerShell. Các lệnh sau chạy tại thư mục chứa [app.py](./app.py). Ví dụ này dùng Python 3.11 trên Windows và gọi trực tiếp Python trong môi trường ảo, không cần kích hoạt môi trường.
+Để chạy giao diện đang triển khai, dùng `git clone https://github.com/Azure1709/CS406.git` rồi `cd CS406` trong PowerShell. Các lệnh sau chạy tại thư mục chứa [app.py](./app.py). Ví dụ này dùng Python 3.11 trên Windows và gọi trực tiếp Python trong môi trường ảo, không cần kích hoạt môi trường.
 
 ```powershell
 py -3.11 -m venv .venv
@@ -33,7 +37,12 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Mở địa chỉ hiển thị trong terminal (thường là [localhost:8501](http://localhost:8501)). Giữ **Runs directory** là `runs/m06`, **Device** là `cpu`. Chọn M0 và M4 nếu có, tải lên một ảnh PNG/JPEG rồi điều chỉnh **Confidence**. Đặt cùng ngưỡng ở hai cột để so sánh. Giảm ngưỡng có thể hiển thị thêm khung nhưng cũng có thể tăng báo nhầm.
+Mở địa chỉ trong terminal (thường là [localhost:8501](http://localhost:8501)).
+
+1. Dùng ảnh mẫu RSNA có sẵn hoặc tải lên ảnh PNG/JPEG đã khử định danh (tối đa 10 MB và 16 triệu điểm ảnh). Xóa tệp đã chọn để quay lại ảnh mẫu.
+2. Chọn **Phương pháp xử lý**. Bật **So sánh hai phương pháp** để đối chiếu M0 với M4 hoặc một cặp khác. Giữ cùng ngưỡng tin cậy cho cả hai nếu muốn so sánh tác động của tiền xử lý.
+3. Nhấn **Phân tích ảnh**. Chuyển giữa **Ảnh gốc**, **Sau xử lý** và **Kết quả**. Khung cam kèm điểm tin cậy là dự đoán của mô hình, không phải xác suất mắc bệnh. Dùng các nút dưới ảnh để phóng to hoặc tải ảnh PNG.
+4. Khi đổi phương pháp, ngưỡng hay ảnh, kết quả cũ được bỏ đi. Nhấn **Phân tích ảnh** để chạy lại.
 
 ## 2. Chuẩn bị mô hình
 
@@ -63,25 +72,25 @@ Get-FileHash runs/m06/shared/best.pt -Algorithm SHA256
 
 Giá trị mong đợi: `f3374b31ed58cea9d6aec053d8fdb3b2c0ce1775c3a2046ee5e2004f54a27fc2`. Nếu tệp bị thiếu hoặc sai, khôi phục đúng bản từ GitHub thay vì sửa mã băm. Không nạp trọng số không rõ nguồn gốc.
 
-Để dùng mô hình riêng, tạo một thư mục kết quả khác theo [mục 4](#4-thực-nghiệm), chạy đến hết bước `val` rồi nhập đường dẫn đó vào **Runs directory**. Không ghi đè bộ demo.
+Để dùng mô hình riêng, tạo một thư mục kết quả khác theo [mục 4](#4-thực-nghiệm), chạy đến hết bước `val` rồi nhập đường dẫn đó vào **Cài đặt → Thư mục mô hình**. Không ghi đè bộ demo.
 
 ## 3. Deploy lên Streamlit Community Cloud
 
-Nhánh [main của BinhAnndapoet/CS406](https://github.com/BinhAnndapoet/CS406/tree/main) đã có các tệp cần thiết. Nếu dùng bản fork, chọn repository của bạn ở bước 2. Không đưa lên GitHub ảnh riêng tư, dữ liệu định danh hay khóa truy cập.
+Ứng dụng chạy từ [Azure1709/CS406](https://github.com/Azure1709/CS406), bản fork của [BinhAnndapoet/CS406](https://github.com/BinhAnndapoet/CS406). Nếu tạo bản fork khác, chọn repository của bạn ở bước 2. Không đưa lên GitHub ảnh riêng tư, dữ liệu định danh hay khóa truy cập.
 
 1. Đăng nhập [Streamlit Community Cloud](https://share.streamlit.io/) và kết nối tài khoản GitHub có [quyền Admin](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account) trên repository. Nếu chỉ có quyền push, hãy nhờ chủ repo deploy hoặc tạo bản fork trên tài khoản của bạn.
 2. Chọn **Create app → Yup, I have an app**. Điền các trường sau:
 
    | Trường | Giá trị |
    | --- | --- |
-   | Repository | `BinhAnndapoet/CS406` |
+   | Repository | `Azure1709/CS406` |
    | Branch | `main` hoặc nhánh đã push |
    | Main file path | `app.py` |
    | Advanced settings → Python version | `3.14` để dùng bộ thư viện CPU cho Cloud (Linux x86-64) |
    | Secrets | Để trống nếu dùng mô hình trong repository như trên |
 
 3. Chọn **Save → Deploy**. Streamlit cài thư viện Python từ [requirements.txt](./requirements.txt) và thư viện hệ thống cho OpenCV từ [packages.txt](./packages.txt). Không nhập đường dẫn Windows vào cấu hình Cloud.
-4. Mở URL `*.streamlit.app` do hệ thống cấp. Giữ thiết bị `cpu`, tải một ảnh mẫu đã khử định danh và kiểm tra cả hai cột. Ứng dụng chỉ nạp trọng số khi có ảnh, nên việc trang chủ mở thành công chưa đủ để xác nhận deploy thành công.
+4. Mở URL `*.streamlit.app` do hệ thống cấp. Giữ thiết bị `cpu`, bật so sánh rồi bấm **Phân tích ảnh** với ảnh mẫu để kiểm tra cả hai cột. Ứng dụng chỉ nạp trọng số khi bấm phân tích.
 5. Kiểm tra quyền xem ứng dụng trước khi chia sẻ URL. Khi cập nhật, push lên đúng nhánh đã cấu hình và xem nhật ký trong **Manage app** nếu có lỗi. Nếu app chạy từ bản fork, thay đổi trên repo gốc không tự cập nhật bản fork.
 
 Trên CPython 3.14 Linux x86-64, [requirements.txt](./requirements.txt) dùng NumPy 2.3.5, PyTorch 2.10.0 / torchvision 0.25.0 cho CPU và [Ultralytics bản headless](https://docs.ultralytics.com/quickstart/) 8.4.19 với OpenCV không cần giao diện đồ họa. Không cài thêm `opencv-python` vào môi trường này vì hai bản cùng cung cấp module `cv2`. Để huấn luyện và đánh giá bằng [experiment.py](./experiment.py), dùng Python 3.11–3.13 với Ultralytics 8.3.161 và PyTorch tương ứng.
@@ -170,7 +179,7 @@ M4 nhỉnh hơn M0 khoảng **0,02 điểm phần trăm** ở mAP@50–95 nhưng
 | Hiện tượng | Cách kiểm tra |
 | --- | --- |
 | `ModuleNotFoundError` khi import, log có `Building numpy==2.2.6` trên Python 3.14 | Kiểm tra đúng nhánh đang deploy có khai báo NumPy 2.3.5 cho Python 3.14. Sau khi cập nhật, kiểm tra **Manage app → Cloud logs**. Nếu vẫn thấy log cũ, chọn **Reboot app**. |
-| `Can huan luyen model truoc.` | Kiểm tra nhánh GitHub, thư mục `runs/m06` và hai tệp JSON của từng phương pháp. Linux phân biệt chữ hoa và thường. |
+| Không tìm thấy cấu hình mô hình | Kiểm tra nhánh GitHub, thư mục `runs/m06` và hai tệp JSON của từng phương pháp. Linux phân biệt chữ hoa và thường. |
 | `FileNotFoundError` khi tải ảnh | Kiểm tra `shared/best.pt` đã được push và `checkpoint` trong `run.json` là `../shared/best.pt`, không phải đường dẫn máy cũ. |
 | `Checkpoint changed` | Đối chiếu `Get-FileHash runs/m06/shared/best.pt -Algorithm SHA256` với `checkpoint_sha256`. Khôi phục đúng bộ tệp cùng lần chạy. |
 | `libGL.so.1` hoặc lỗi import `cv2` | Kiểm tra [packages.txt](./packages.txt) ở gốc repository và nhật ký cài đặt. Xem [hướng dẫn OpenCV của Streamlit](https://docs.streamlit.io/knowledge-base/dependencies/libgl). |
