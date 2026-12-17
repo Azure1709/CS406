@@ -18,7 +18,7 @@
 
 ## 1. Chạy trên máy
 
-Nếu chưa có mã nguồn, chạy `git clone https://github.com/BinhAnndapoet/CS406.git` rồi `cd CS406` trong PowerShell. Các lệnh sau chạy tại thư mục chứa [app.py](./app.py). Khuyến nghị dùng cùng phiên bản Python 3.11 trên máy và trên Cloud. Các lệnh bên dưới dùng trực tiếp Python trong môi trường ảo, không cần kích hoạt môi trường.
+Nếu chưa có mã nguồn, chạy `git clone https://github.com/BinhAnndapoet/CS406.git` rồi `cd CS406` trong PowerShell. Các lệnh sau chạy tại thư mục chứa [app.py](./app.py). Ví dụ này dùng Python 3.11 trên Windows và gọi trực tiếp Python trong môi trường ảo, không cần kích hoạt môi trường.
 
 ```powershell
 py -3.11 -m venv .venv
@@ -69,7 +69,7 @@ Giá trị mong đợi: `f3374b31ed58cea9d6aec053d8fdb3b2c0ce1775c3a2046ee5e2004
 
 Nhánh [main của BinhAnndapoet/CS406](https://github.com/BinhAnndapoet/CS406/tree/main) đã có các tệp cần thiết. Nếu dùng bản fork, chọn repository của bạn ở bước 2. Không đưa lên GitHub ảnh riêng tư, dữ liệu định danh hay khóa truy cập.
 
-1. Đăng nhập [Streamlit Community Cloud](https://share.streamlit.io/) và kết nối tài khoản GitHub có quyền truy cập repository.
+1. Đăng nhập [Streamlit Community Cloud](https://share.streamlit.io/) và kết nối tài khoản GitHub có [quyền Admin](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account) trên repository. Nếu chỉ có quyền push, hãy nhờ chủ repo deploy hoặc tạo bản fork trên tài khoản của bạn.
 2. Chọn **Create app → Yup, I have an app**. Điền các trường sau:
 
    | Trường | Giá trị |
@@ -77,12 +77,14 @@ Nhánh [main của BinhAnndapoet/CS406](https://github.com/BinhAnndapoet/CS406/t
    | Repository | `BinhAnndapoet/CS406` |
    | Branch | `main` hoặc nhánh đã push |
    | Main file path | `app.py` |
-   | Advanced settings → Python version | `3.11` nếu đã dùng 3.11 ở máy cá nhân |
+   | Advanced settings → Python version | `3.14` để dùng bộ thư viện CPU cho Cloud (Linux x86-64) |
    | Secrets | Để trống nếu dùng mô hình trong repository như trên |
 
 3. Chọn **Save → Deploy**. Streamlit cài thư viện Python từ [requirements.txt](./requirements.txt) và thư viện hệ thống cho OpenCV từ [packages.txt](./packages.txt). Không nhập đường dẫn Windows vào cấu hình Cloud.
 4. Mở URL `*.streamlit.app` do hệ thống cấp. Giữ thiết bị `cpu`, tải một ảnh mẫu đã khử định danh và kiểm tra cả hai cột. Ứng dụng chỉ nạp trọng số khi có ảnh, nên việc trang chủ mở thành công chưa đủ để xác nhận deploy thành công.
-5. Kiểm tra quyền xem ứng dụng trước khi chia sẻ URL. Khi cập nhật, push lên đúng nhánh đã cấu hình và xem nhật ký trong **Manage app** nếu có lỗi.
+5. Kiểm tra quyền xem ứng dụng trước khi chia sẻ URL. Khi cập nhật, push lên đúng nhánh đã cấu hình và xem nhật ký trong **Manage app** nếu có lỗi. Nếu app chạy từ bản fork, thay đổi trên repo gốc không tự cập nhật bản fork.
+
+Trên CPython 3.14 Linux x86-64, [requirements.txt](./requirements.txt) dùng NumPy 2.3.5 có sẵn bản đã biên dịch và cặp PyTorch 2.10.0 / torchvision 0.25.0 dành cho CPU. Đây là cấu hình demo, không phải cấu hình huấn luyện CUDA. Nếu dùng GPU trên Linux, chọn môi trường Python 3.11–3.13 với PyTorch tương ứng.
 
 Tài liệu Streamlit: [Cấu trúc repository](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization) · [Khai báo thư viện](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies) · [Các bước triển khai](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
 
@@ -167,6 +169,7 @@ M4 nhỉnh hơn M0 khoảng **0,02 điểm phần trăm** ở mAP@50–95 nhưng
 
 | Hiện tượng | Cách kiểm tra |
 | --- | --- |
+| `ModuleNotFoundError` khi import, log có `Building numpy==2.2.6` trên Python 3.14 | Kiểm tra đúng nhánh đang deploy có khai báo NumPy 2.3.5 cho Python 3.14. Sau khi cập nhật, kiểm tra **Manage app → Cloud logs**. Nếu vẫn thấy log cũ, chọn **Reboot app**. |
 | `Can huan luyen model truoc.` | Kiểm tra nhánh GitHub, thư mục `runs/m06` và hai tệp JSON của từng phương pháp. Linux phân biệt chữ hoa và thường. |
 | `FileNotFoundError` khi tải ảnh | Kiểm tra `shared/best.pt` đã được push và `checkpoint` trong `run.json` là `../shared/best.pt`, không phải đường dẫn máy cũ. |
 | `Checkpoint changed` | Đối chiếu `Get-FileHash runs/m06/shared/best.pt -Algorithm SHA256` với `checkpoint_sha256`. Khôi phục đúng bộ tệp cùng lần chạy. |

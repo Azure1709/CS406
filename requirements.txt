@@ -1,5 +1,10 @@
 ultralytics==8.3.161
-numpy>=1.24,<2.3
+numpy>=1.24,<2.3 ; python_version < "3.14"
+numpy==2.3.5 ; python_version == "3.14"
+numpy>=2.3.5 ; python_version > "3.14"
+# Streamlit Cloud (CPython 3.14, Linux x86-64): avoid the CUDA dependency stack.
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl#sha256=aada8afc068add586464b2a55adb7cc9091eec55caf5320447204741cb6a0604 ; python_version == "3.14" and sys_platform == "linux" and platform_machine == "x86_64" and implementation_name == "cpython"
+torchvision @ https://download-r2.pytorch.org/whl/cpu/torchvision-0.25.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl#sha256=4d72a57a8f0b5146e26dac1fbfa2c905280cd04f5fcb23b9c56253506b683aeb ; python_version == "3.14" and sys_platform == "linux" and platform_machine == "x86_64" and implementation_name == "cpython"
 opencv-python>=4.8,<4.12
 pydicom>=3,<4
 scikit-learn>=1.4,<2
