@@ -1,0 +1,6 @@
+path: /scratch/CS406_ban/RSNA_val
+train: images/val
+val: images/val
+test: images/val
+names:
+  0: lung_opacity
